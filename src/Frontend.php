@@ -29,7 +29,10 @@ class Frontend
             return false;
         }
 
-        App::behavior()->addBehavior('initWidgets', Widgets::initWidgets(...));
+        App::behavior()->addBehaviors([
+            'initWidgets'      => Widgets::initWidgets(...),
+            'corePostSearchV2' => Utils::corePostSearchV2(...),
+        ]);
 
         return true;
     }

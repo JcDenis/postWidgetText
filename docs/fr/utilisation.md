@@ -46,6 +46,8 @@ Sur la page du billet, le widget affiche le titre et le texte saisis.
 
 Sur un billet qui n'a pas de widget, rien n'est affiché.
 
+La recherche du blog et celle de l'administration trouvent aussi les billets d'après le titre et le texte de leur widget.
+
 ## La liste des widgets
 
 Le menu **Plugins › Widget texte de billet** liste tous les widgets : billet, date du billet, titre du widget, date du widget, auteur et type.

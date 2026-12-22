@@ -125,6 +125,72 @@ class Utils
     }
 
     /**
+     * Search words of entries search in widgetTexts too.
+     *
+     * Words are compared in PHP, in the same way as Dotclear indexes entries (post_words):
+     * the result does not depend on the case rules of the database.
+     *
+     * @param   array{0: array<int, string>, 1: mixed, 2: SelectStatement}  $args   The words, the params and the statement
+     */
+    public static function corePostSearchV2(array $args): void
+    {
+        if (!self::isActive() || $args[0] === []) {
+            return;
+        }
+
+        $sql   = $args[2];
+        $texts = self::getSearchTexts();
+        $found = false;
+        $conds = [];
+        foreach ($args[0] as $word) {
+            $like = $sql->like('post_words', '%' . $sql->escape($word) . '%');
+            $ids  = array_keys(array_filter($texts, fn (string $text): bool => str_contains($text, $word)));
+            if ($ids !== []) {
+                $found = true;
+                $like  = $sql->orGroup([$like, 'P.post_id' . $sql->in($ids)]);
+            }
+            $conds[] = $like;
+        }
+
+        // Nothing in widgets: let Dotclear do its own search
+        if ($found) {
+            $sql->and($conds);
+            $args[0] = [];
+        }
+    }
+
+    /**
+     * Get words of widgetTexts of current blog.
+     *
+     * @return  array<int, string>  The words by entry ID
+     */
+    private static function getSearchTexts(): array
+    {
+        $sql = new SelectStatement();
+        $rs  = $sql
+            ->columns(['W.post_id', 'option_title', 'option_content_xhtml'])
+            ->from($sql->as(App::db()->con()->prefix() . My::TABLE_NAME, 'W'))
+            ->join(
+                (new JoinStatement())
+                    ->inner()
+                    ->from($sql->as(App::db()->con()->prefix() . App::blog()::POST_TABLE_NAME, 'P'))
+                    ->on('P.post_id = W.post_id')
+                    ->statement()
+            )
+            ->where('P.blog_id = ' . $sql->quote(App::blog()->id()))
+            ->and('option_type = ' . $sql->quote(My::id()))
+            ->select();
+
+        $texts = [];
+        while ($rs instanceof MetaRecord && $rs->fetch()) {
+            $id         = $rs->intField('post_id');
+            $texts[$id] = ($texts[$id] ?? '') . ' ' . implode(' ', Text::splitWords($rs->strField('option_title') . ' ' . $rs->strField('option_content_xhtml')));
+        }
+
+        return $texts;
+    }
+
+    /**
      * Add a widgetText.
      *
      * @param   Cursor  $cur    The widgetText Cursor

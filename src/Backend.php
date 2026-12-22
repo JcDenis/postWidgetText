@@ -54,6 +54,8 @@ class Backend
             'adminAfterPageUpdate'  => BackendBehaviors::adminAfterPostSave(...),
             'adminAfterPageCreate'  => BackendBehaviors::adminAfterPostSave(...),
             'adminBeforePageDelete' => BackendBehaviors::adminBeforePostDelete(...),
+            // search
+            'corePostSearchV2' => Utils::corePostSearchV2(...),
             // widgets registration
             'initWidgets' => Widgets::initWidgets(...),
         ]);
