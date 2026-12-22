@@ -94,7 +94,7 @@ class Utils
         if (!empty($params['search_post_title']) && is_string($params['search_post_title'])) {
             $words = Text::splitWords($params['search_post_title']);
 
-            if (!empty($words)) {
+            if ($words !== []) {
                 foreach ($words as $i => $w) {
                     $words[$i] = $sql->like('post_title', '%' . $sql->escape($w) . '%');
                 }
@@ -107,7 +107,7 @@ class Utils
         if (!empty($params['search_widget_title']) && is_string($params['search_widget_title'])) {
             $words = Text::splitWords($params['search_widget_title']);
 
-            if (!empty($words)) {
+            if ($words !== []) {
                 foreach ($words as $i => $w) {
                     $words[$i] = $sql->like('option_title', '%' . $sql->escape($w) . '%');
                 }
@@ -117,9 +117,7 @@ class Utils
         }
 
         // work on all post type by default
-        if (!isset($params['post_type'])) {
-            $params['post_type'] = '';
-        }
+        $params['post_type'] ??= '';
 
         return App::blog()->getPosts($params, $count_only, $sql);
     }
@@ -365,10 +363,10 @@ class Utils
      */
     public static function setWidgetContent(int $option_id, string $format, string $lang, string &$content, string &$content_xhtml): void
     {
-        if ($format == 'wiki') {
+        if ($format === 'wiki') {
             App::filter()->initWikiPost();
             App::filter()->wiki()?->setOpt('note_prefix', 'wnote-' . $option_id);
-            if (strpos($lang, 'fr') === 0) {
+            if (str_starts_with($lang, 'fr')) {
                 App::filter()->wiki()?->setOpt('active_fr_syntax', 1);
             }
         }
@@ -380,7 +378,8 @@ class Utils
             $content_xhtml = '';
         }
 
-        $excerpt = $excerpt_xhtml = '';
+        $excerpt       = '';
+        $excerpt_xhtml = '';
 
         # --BEHAVIOR-- coreAfterPostContentFormat -- array
         App::behavior()->callBehavior('coreAfterPostContentFormat', [
