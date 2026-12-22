@@ -1,3 +1,8 @@
+postWidgetText 2026.12.22
+===========================================================
+* [new] Entries search finds words of the widget title and content too (#3)
+* [refactor] Apply Rector suggestions
+
 postWidgetText 2026.11.22
 ===========================================================
 * [compat] Use adminFiltersListsV3 behavior, require Dotclear 2.40
