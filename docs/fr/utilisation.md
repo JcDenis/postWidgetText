@@ -28,6 +28,7 @@ Dans **Apparence du blog › Widgets**, ajoutez le widget **Widget texte de bill
 
 - **Titre** : titre affiché quand le widget du billet n'a pas de titre propre.
 - **Utiliser le résumé si le widget n'a pas de contenu** : si le texte du widget du billet est vide, le résumé (extrait) du billet est affiché à la place.
+- **Afficher le widget même s'il est vide** : sans texte à montrer, le widget est affiché quand même, avec son seul titre. Décoché, il est masqué.
 - Les réglages habituels : contenu seul (sans boîte), classe CSS, hors ligne.
 
 ## Écrire le texte d'un billet
@@ -44,7 +45,7 @@ Sur la page du billet, le widget affiche le titre et le texte saisis.
 
 ![Widget sur le blog](img/widget-public.png)
 
-Sur un billet qui n'a pas de widget, rien n'est affiché.
+Sur un billet qui n'a pas de widget, rien n'est affiché, sauf si l'option **Afficher le widget même s'il est vide** est cochée.
 
 La recherche du blog et celle de l'administration trouvent aussi les billets d'après le titre et le texte de leur widget.
 
