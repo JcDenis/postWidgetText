@@ -2,7 +2,7 @@
 
 [![Release](https://img.shields.io/github/v/release/jcdenis/postWidgetText?color=lightblue)](https://github.com/JcDenis/postWidgetText/releases) 
 ![Date](https://img.shields.io/github/release-date/jcdenis/postWidgetText?color=red) 
-[![Dotclear](https://img.shields.io/badge/dotclear-v2.36-137bbb.svg)](https://fr.dotclear.org/download) 
+[![Dotclear](https://img.shields.io/badge/dotclear-v2.40-137bbb.svg)](https://fr.dotclear.org/download) 
 [![Repository](https://img.shields.io/badge/repository-official-9ac123.svg)](https://dotclear.org/plugin/detail/postWidgetText) 
 [![License](https://img.shields.io/github/license/jcdenis/postWidgetText?color=white)](https://github.com/JcDenis/postWidgetText/blob/master/LICENSE) 
 
@@ -17,7 +17,7 @@ A [user guide in French](https://github.com/JcDenis/postWidgetText/blob/master/d
 ## REQUIREMENTS
 
 * Dotclear 2.40
-* PHP 8.1+
+* PHP 8.2+
 * Dotclear permissions to manage widgets
 * Dotclear permissions to manage entries
 
